@@ -4,8 +4,6 @@
 
 # LightBoard
 
-**Screenshots:** https://drive.google.com/drive/folders/19qA0W0ss2sixZEYYyWG34ktCT-dyHhoT?usp=sharing
-
 A lightweight, private keyboard for Android. Two designs (Material and an iOS-style Cupertino), swipe typing, smart suggestions from dictionaries you build yourself, an encrypted clipboard history and a small, fast, battery-friendly core.
 
 - **No internet permission.** No analytics, no ads, no tracking.
@@ -25,17 +23,20 @@ A lightweight, private keyboard for Android. Two designs (Material and an iOS-st
 - Cursor control by swiping the space bar, or (off by default, replaces the cursor swipe) language switching by swiping it horizontally or vertically, with an adjustable swipe distance; erase-all gesture, Undo button for deleted or pasted text
 - Incognito mode: nothing is learned or stored
 - Voice input and an emoji panel with recent emoji
+- Optional comma key like in Gboard: tap for a comma, hold for emoji
+- Long-press variants on symbol keys: currencies, fractions, arrows, math signs, quotes and more; № on Cyrillic layouts
 
 **Design**
 - Material and Cupertino designs, light, dark and automatic themes, Material colour schemes
 - Optional background blur (Cupertino, Android 12+), key height, rounding, font size, bold font option
 - Material panel and key colour sliders
+- Adjustable corner radius of the keyboard itself
 - Bottom bar with globe and microphone, language key, swappable icons
 - One-handed mode and split keyboard
 - Per-app overrides for the most important options
 
 **Clipboard and shortcuts**
-- Clipboard history with a retention period, pinned entries and one-tap clearing
+- Clipboard history with a retention period, pinned entries and clearing with a confirmation; animated list, swipe an entry to delete or pin it (the side is configurable)
 - Strings that look like passwords, one-time codes, tokens or recovery phrases are filtered out and not recorded (a heuristic filter, not a guarantee)
 - SMS codes offered in the suggestion bar (only the code is read, nothing is stored)
 - Recent screenshot in the suggestion bar for image-capable fields
@@ -59,25 +60,48 @@ A lightweight, private keyboard for Android. Two designs (Material and an iOS-st
 
 ## Dictionaries
 
-Dictionaries are built on your device from frequency lists (one `word count` per line), in *Settings → Dictionaries*:
+Dictionaries are built on your device from any word list (one word per line, optionally with a frequency; Hunspell and CSV-like files work too), in *Settings → Dictionaries*:
 
 1. **Download a dictionary** opens a source list in your browser (LightBoard itself has no network access).
 2. **Import a dictionary** builds the compact dictionary from the file you saved.
 
 The language is taken from the file name (for example `en_50k.txt`) or detected from the words. Lists with counts are sorted by frequency, files up to 96 MB are accepted. After the import the source file can be deleted, the app keeps its own compact copy; every imported dictionary has a *Delete* button with a confirmation. Source licenses are listed in [`NOTICE`](NOTICE).
 
-## What's New in 1.2.0
+## What's new in 1.3.0
 
-- Clipboard History: smooth animations, swipe gestures to delete or pin items, button haptic/visual feedback, and a confirmation prompt before clearing all history.
-- Comma Key & Extra Symbols: optional comma key (tap for comma, hold for emojis) plus 120+ additional long-press characters (№ and more).
-- Tablet Settings Layout: new two-pane layout with navigation on the left and content on the right.
-- Design-Specific Appearance: switching between Material and Cupertino now only affects the "Look" tab, while all other settings remain global.
-- Quick Settings Shortcut: long-press the Enter key to open keyboard settings directly.
-- Adaptive Touch Zones: the keyboard subtly learns where your fingers actually land and shifts key hitboxes accordingly for better accuracy.
-- Swipe-to-Delete Words: swipe left from the Backspace key to highlight words, release to delete them, or slide back to cancel.
-- English Contractions: automatic apostrophe insertion for both tap and swipe typing (dont → don't).
-- Typing & Autocorrect: slightly improved the quality of swipe typing, suggestions, and autocorrect.
-- Various bug fixes and smoother UI animations.
+**Typing, suggestions and autocorrection**
+- **Glued words are split automatically** into two or three words (*какдела → как дела*, *нехочу*, *thankyou*), in every language with a dictionary, even when the glued form is a frequent typo in the list; glued words are no longer learned, and the ones learned earlier are dropped.
+- **Digits typed by mistake** inside a word are fixed (*прив6т → привет*, *7оворить → говорить*).
+- **Tap into a word** and the suggestions are for the whole word under the cursor, a tap on a suggestion replaces it entirely.
+- **Hidden words:** long-press a suggestion to hide the word; it is never suggested or substituted again (swipe typing and next-word suggestions included). Edit the list in *Dictionaries → Words*.
+- **Swipe typing** understands accented letters that are not on a key (ğ, ü, ö, ä, ñ, ё and others) and hyphenated words such as *что-то*, *почему-то* (when they are in your dictionary); words that are already in your dictionary are no longer duplicated.
+- **Autocorrection** fixes the English *i → I* and *im → I'm*, a crash when deleting by swipe with a slow app, and learns words with long consonant clusters.
+- **Delete by swipe** is by words only (the experiment with several lines was removed).
+- **Turkish and German** use the familiar QWERTY/QWERTZ layout; special letters (ç, ğ, ı, ö, ş, ü, ä, ß) are under the letters they belong to. Long-pressing a letter can preselect the diacritic (a new switch next to *Symbols on letter keys*), and the popup menu no longer mixes symbols and diacritics near the screen edges or shows empty sections on the *e / у* keys.
+- **Voice input** shows the words in the text field while you speak (like other keyboards) and has a faster, graceful stop; you can choose the speech engine in *Input*, including third-party ones.
+
+**Emoji**
+- About 1500 emoji including 270 flags, search that keeps your keyboard on screen (the query and the results replace the suggestion bar), synonyms in Russian and English, flags by country name in the device language, recently used emoji can be removed by a long press, a clearer category highlight, smooth animations.
+
+**Toolbar and modes**
+- Every toolbar button can be switched on or off and reordered (*Look → Suggestion bar and menu → Menu button order*); new buttons *Copy*, *Select* (tap: the word on the left, tap again: extend, long press: select all) and *Floating keyboard*. The icons keep their size up to six buttons and shrink smoothly when there are more or the keyboard is narrow.
+- **Floating keyboard:** drag it by the handle, resize it from the handle's corner, hold the handle to return it to the default place and size. It never pushes the app up, only the keyboard itself is touchable.
+- **One-hand mode:** adjustable width (55–85 %) in *Modes* and by dragging the side bar (both panels follow your finger without gaps); everything on the keys fits when the keyboard gets narrow.
+
+**Look**
+- **Panel opacity** (0–100 %) in both designs, **key opacity**, **key pad width and height** (60–120 %), equal letter size across the top row when digits are shown, panel and key rounding stay in sync.
+- **Background image** with a system blur (Android 12+), rounded exactly like the keyboard panel, also under the navigation area on Android 15+; stored downscaled to 720 px.
+- **Themes:** *Export and import themes* saves or loads the whole *Look* tab (and the background) as a small file you can share; nothing from other tabs is included.
+- **Per-app settings:** *Applications → For separate applications* opens the same *Look* tab for any app; only what you change is stored, a red *Reset* button clears one app or all of them.
+- **The *Look* tab is reorganised** into logical sections, dependent options live in collapsible groups (the arrow sits before the switch), and the theme of dark-mode popups in the settings is fixed.
+- **Launcher icon:** hiding it is offered only on Android versions where it really disappears (not on 15 and newer).
+- New launcher icon size optimisations (the PNG for old Androids is about four times smaller).
+
+**Setup, speed and size**
+- **Any dictionary** is accepted (one word per line, optionally with a frequency; Hunspell and CSV-like files work too), no matter where it comes from.
+- **Keyboard works before the first unlock** after a reboot (Direct Boot); minimum Android is now 7.0 (API 24).
+- Fewer wake-ups: the SMS receiver is registered only while the feature is on, suggestions are not recomputed while the keyboard is hidden, restarting input in the same field is almost free, the theme is applied only when it changed.
+- UI translations moved out of the code into a compressed resource; duplicated code and unused strings were removed.
 
 ## Build
 
@@ -87,7 +111,7 @@ gradle assembleRelease
 
 Create `keystore.properties` to sign a release (the file is git-ignored). Without it the build is signed with the debug key and prints a warning; `-Plb.strictSigning=true` turns the warning into an error. Unit tests: `gradle testDebugUnitTest`.
 
-Requirements: Android 6.0 (API 23) or newer. Built with Android Gradle Plugin 8.13, Gradle 8.13 and JDK 17; compiles and targets Android 16 (API 36).
+Requirements: Android 7.0 (API 24) or newer. Built with Android Gradle Plugin 8.13, Gradle 8.13 and JDK 17; compiles and targets Android 16 (API 36).
 
 ## Support the project
 
